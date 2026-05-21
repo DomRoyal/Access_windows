@@ -1,0 +1,24 @@
+HELP.md
+**/target/
+**/out/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**
+!**/src/test/**
+
+### IntelliJ IDEA ###
+**/.idea/**
+**/*.iws
+**/*.ipr
+
+### VS Code ###
+**/.vscode/
+**/node_modules/
+
+**/obj/
+**/bin/
+**/packages/
+**/.vs/
+obj/
+bin/
+packages/
+.vs/

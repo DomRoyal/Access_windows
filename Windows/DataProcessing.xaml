@@ -1,0 +1,103 @@
+﻿<Window x:Class="win_app.Windows.DataProcessing"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:win_app.Windows"
+        mc:Ignorable="d"
+        WindowStartupLocation = "CenterScreen"
+        Title="响应分析界" Height="500" Width="1000">
+    <Window.Resources>
+        <Style x:Key="CustomDataGridStyle" TargetType="DataGrid">
+            <Setter Property="BorderBrush" Value="#CDD3DE" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="CellStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="BorderBrush" Value="#CDD3DE" />
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="LightBlue"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+        <Label Content="原数据：" Grid.Row="0" Grid.Column="0" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,10" />
+        <DataGrid  x:Name="gridFile" SelectionMode="Extended"  Grid.Row="1" Grid.Column="0" Style="{StaticResource CustomDataGridStyle}" GridLinesVisibility="None" BorderThickness="0" AutoGenerateColumns="False"   IsReadOnly="True"  RowHeight="30"   >
+            <DataGrid.Columns >
+                <DataGridCheckBoxColumn CanUserResize="False"  Binding="{Binding IsSelected,RelativeSource={RelativeSource AncestorType=DataGridRow}}">
+                    <DataGridCheckBoxColumn.HeaderTemplate>
+                        <DataTemplate>
+                            <CheckBox  Checked="chkSelectAll_Checked"   Unchecked="chkSelectAll_Unchecked"/>
+                        </DataTemplate>
+                    </DataGridCheckBoxColumn.HeaderTemplate>
+                    <!--不重写cell样式也自带有checkbox，但好像不能多选-->
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate>
+                                        <!--添加preview事件是因为checkbox在template中，必须双击才能选中，所以添加事件避免这种情况-->
+                                        <CheckBox x:Name="check" PreviewMouseLeftButtonDown="CheckBox_PreviewMouseLeftButtonDown"   VerticalAlignment="Center" IsChecked="{Binding IsSelected,Mode=TwoWay,RelativeSource={RelativeSource AncestorType=DataGridRow}}"/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridTextColumn CanUserSort="False"   Header="数据名称" FontSize="16"   Width="*" Binding="{Binding Name}" >
+                    <DataGridTextColumn.ElementStyle>
+                        <Style>
+                            <Setter Property="TextBlock.VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Label Content="已处理数据：" Grid.Row="0" Grid.Column="2"  FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,10" />
+        <DataGrid x:Name="gridFile1"  Grid.Row="1" Grid.Column="2" Style="{StaticResource CustomDataGridStyle}" GridLinesVisibility="None" BorderThickness="0" AutoGenerateColumns="False"   IsReadOnly="True"  RowHeight="30"   >
+            <DataGrid.Columns >
+                <DataGridTextColumn CanUserSort="False"   Header="数据名称" FontSize="16"   Width="*" Binding="{Binding Name}" >
+                    <DataGridTextColumn.ElementStyle>
+                        <Style>
+                            <Setter Property="TextBlock.VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn CanUserSort="False"   Header="处理方法" FontSize="16"   Width="*" Binding="{Binding ProcessingMethodStr}" >
+                    <DataGridTextColumn.ElementStyle>
+                        <Style>
+                            <Setter Property="TextBlock.VerticalAlignment" Value="Center" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="3" Height="64" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Label Content="输出数据长度：" Grid.Row="0" Grid.Column="0"  HorizontalAlignment="Left" VerticalAlignment="Center"  />
+            <local:NumericTextBox x:Name="txtSCCD" Height="30" Width="150"  VerticalAlignment="Center" Margin="0,0,0,0" />
+            <Label Width="100" x:Name="labTips"  VerticalAlignment="Center"  />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="3" Height="64" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="确定" x:Name="btnSure" Width="90" Height="30" Background="#016FCA" Foreground="#ffffff" FontSize="16"   VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5" Click="Button_Click_Sure"  />
+            <Button Content="取消"  x:Name="btnCancel" Width="90" Height="30" Background="#909090" Foreground="#ffffff" FontSize="16"  VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5"  Click="btnCancel_Click_Cancel"  />
+        </StackPanel>
+
+    </Grid>
+</Window>

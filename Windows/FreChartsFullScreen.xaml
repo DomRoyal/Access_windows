@@ -1,0 +1,118 @@
+﻿<Window x:Class="win_app.Windows.FreChartsFullScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:win_app.Windows"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        mc:Ignorable="d"
+        RenderOptions.BitmapScalingMode="HighQuality"
+        RenderOptions.ClearTypeHint="Enabled"
+        Title="" Height="768" Width="1360">
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer CanContentScroll="true"  HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Height="40">
+                <ItemsControl ItemsSource="{Binding SDatas}"   x:Name="ModalBox"  VerticalAlignment="Center" HorizontalAlignment="Center"   >
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsChecked}" Height="16" Content="{Binding Name}"  Margin="5"  Click="CheckBox_Click_XZCGQ"  />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Grid Grid.Column="0" Grid.Row="1" x:Name="allView">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" x:Name="sytitleV"/>
+                    <RowDefinition Height="*"  x:Name="syts" />
+                    <RowDefinition Height="40" x:Name="pytitleV" />
+                    <RowDefinition Height="*" x:Name="pyts" />
+                    <RowDefinition Height="50" x:Name="btnV"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Label Content="原始数据波形"  HorizontalAlignment="Left"  VerticalAlignment="Center"/>
+                    <Label Content="（使用鼠标右键提取数据，单击右键全选，Ctrl+右键移动选择区域，Ctrl+滚轮放大或缩小，Ctrl+中键移动数据区域）"  HorizontalAlignment="center" VerticalAlignment="Center"  />
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="5,0,5,0" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Stretch" Orientation="Vertical">
+                        <Button Content="放大" Width="60"  Height="30" Background="#016FCA" Foreground="#ffffff"  DockPanel.Dock="Right"   VerticalAlignment="Center" HorizontalAlignment="Right"  Margin="0,10,0,0" Click="Button_Click_FD"  />
+                        <Button Content="缩小" Width="60" Height="30" Background="#016FCA" Foreground="#ffffff" DockPanel.Dock="Right"    VerticalAlignment="Center" HorizontalAlignment="Right"  Margin="0,10,0,0"  Click="Button_Click_SX"/>
+                    </StackPanel>
+                    <ScrollViewer Margin="5,0,20,0" Grid.Column="1"  VirtualizingPanel.IsVirtualizing="True" CanContentScroll="True" VirtualizingPanel.VirtualizationMode="Standard" x:Name="scrollview"  MouseWheel="scrollview_PreviewMouseWheel" >
+                        <ItemsControl ItemsSource="{Binding ChartsList}" x:Name="ChartsBox"   VirtualizingStackPanel.IsVirtualizing="True"
+                                          VirtualizingStackPanel.VirtualizationMode="Recycling" >
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel IsItemsHost="True"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <VirtualizingStackPanel Margin="0,0,20,10">
+                                        <oxy:PlotView   ZoomVerticalCursor="" Tag="{Binding FileGUID}"  Model="{Binding SeriesModel}"   Height="{Binding PlotHeight}" 
+                                        PreviewMouseDown="PlotView_PreviewMouseDown"   PreviewMouseUp="PlotView_PreviewMouseUp" PreviewMouseWheel="PlotView_MouseWheel" PreviewMouseMove="mainChart_MouseMove" PreviewMouseRightButtonDown="mainChart_MouseRightButtonDown" PreviewMouseRightButtonUp="mainChart_PreviewMouseRightButtonUp"  MouseLeave="mainChart_MouseLeave">
+                                        </oxy:PlotView>
+                                    </VirtualizingStackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+                <Border BorderThickness="2"   BorderBrush="#016FCA" Grid.Row="2" VerticalAlignment="Stretch" x:Name="ydBar" HorizontalAlignment="Stretch"   Cursor="SizeNS" MouseLeftButtonDown="ydBar_MouseLeftButtonDown"  MouseMove="ydBar_MouseMove" MouseLeftButtonUp="ydBar_MouseLeftButtonUp">
+                    <Label Content="频域数据波形：" DockPanel.Dock="Left" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                </Border>
+                <Grid Grid.Row="3" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="5,0,5,0" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Stretch" Orientation="Vertical">
+                        <Button Content="放大" Width="60" Height="30" Background="#016FCA" Foreground="#ffffff"  DockPanel.Dock="Right"   VerticalAlignment="Center" HorizontalAlignment="Right"  Margin="0,10,0,0"  Click="Button_Click_FD1"  />
+                        <Button Content="缩小" Width="60" Height="30" Background="#016FCA" Foreground="#ffffff" DockPanel.Dock="Right"    VerticalAlignment="Center" HorizontalAlignment="Right"  Margin="0,10,0,0"  Click="Button_Click_SX1" />
+                    </StackPanel>
+                    <ScrollViewer Grid.Column="1" Margin="5,0,20,0"  VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Standard" CanContentScroll="False"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Auto" x:Name="scrollview1">
+                        <ItemsControl ItemsSource="{Binding PYChartsList}" x:Name="ChartsBox1"  VirtualizingStackPanel.VirtualizationMode="Recycling" VirtualizingStackPanel.IsVirtualizing="True" >
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <VirtualizingStackPanel Margin="0,0,0,10">
+                                        <oxy:PlotView  Tag="{Binding FileGUID}"  Model="{Binding SeriesModel}"   Height="{Binding PlotHeight}"  
+                                         PreviewMouseDown="PlotView_PreviewMouseDown1"   PreviewMouseUp="PlotView_PreviewMouseUp1" PreviewMouseWheel="PlotView_MouseWheel1"     PreviewMouseMove="mainChart_MouseMove1" PreviewMouseRightButtonDown="mainChart_MouseRightButtonDown1" PreviewMouseRightButtonUp="mainChart_PreviewMouseRightButtonUp1" MouseLeave="mainChart_MouseLeave1">
+                                        </oxy:PlotView>
+                                    </VirtualizingStackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+                <StackPanel Grid.Row="4"  VerticalAlignment="Center" Orientation="Horizontal"  HorizontalAlignment="Center" >
+                    <StackPanel Visibility="Collapsed"  x:Name="Options_FF"  Orientation="Horizontal"    HorizontalAlignment="Left" VerticalAlignment="Center" Margin="30,0,30,0">
+                        <RadioButton GroupName="Options_FF" Tag="SJJQ" IsChecked="True" Content="截取" VerticalAlignment="Center" Checked="RadioButton_Checked" />
+                        <RadioButton GroupName="Options_FF" Tag="FLYBH"   Content="带通滤波" VerticalAlignment="Center" Checked="RadioButton_Checked" />
+                        <RadioButton GroupName="Options_FF" Tag="BFMTFJ" Content="变分模态分解" VerticalAlignment="Center" Checked="RadioButton_Checked" />
+                    </StackPanel>
+                    <Button Margin="10,0,0,0" Content="时域截取" x:Name="commit_btn" Width="200" Height="30" Background="#016FCA" Foreground="#ffffff"   VerticalAlignment="Center" HorizontalAlignment="Center" Click="Button_Click_Sure" />
+                    <Button Content="取消" x:Name="qx_btn" Width="110" Height="30" Background="#909090" Foreground="#ffffff"   VerticalAlignment="Center" HorizontalAlignment="Center"   Margin="20,0,20,0" Click="Button_Click_QX"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

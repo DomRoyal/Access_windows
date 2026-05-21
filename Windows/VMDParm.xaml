@@ -1,0 +1,50 @@
+﻿<Window x:Class="win_app.Windows.VMDParm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:win_app.Windows"
+        mc:Ignorable="d"
+        WindowStartupLocation = "CenterScreen"
+        Title="参数" Height="450" Width="500">
+    <Grid Margin="50,0,50,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Vertical"  >
+            <Label Content="决定子信号带宽" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+            <TextBox x:Name="txtXHDK" Width="350" Height="44" VerticalAlignment="Center" Background="#ffffff" BorderBrush="#CDD3DE"  Text="10000"  />
+        </StackPanel>
+        <StackPanel Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Vertical"  >
+            <Label Content="噪声残差" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+            <TextBox x:Name="txtZSCC" Width="350" Height="44" VerticalAlignment="Center" Background="#ffffff" BorderBrush="#CDD3DE" Text="0.0001"  />
+        </StackPanel>
+        <StackPanel Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Vertical"  >
+            <Label Content="信号模态数" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+            <TextBox x:Name="txtXHMTS" Width="350" Height="44" VerticalAlignment="Center" Background="#ffffff" BorderBrush="#CDD3DE" Text="2"   />
+        </StackPanel>
+        <StackPanel Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Vertical"  >
+            <Label Content="算法参数" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+            <TextBox x:Name="txtSFCS" Width="350" Height="44" VerticalAlignment="Center" Background="#ffffff" BorderBrush="#CDD3DE"  Text="3" />
+        </StackPanel>
+        <StackPanel Grid.Row="4" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Vertical"  >
+            <Label Content="tol残差" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+            <TextBox x:Name="txtTolCC" Width="350" Height="44" VerticalAlignment="Center" Background="#ffffff" BorderBrush="#CDD3DE"  Text="1e-7" />
+        </StackPanel>
+        <StackPanel Grid.Row="5" HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Vertical"  >
+            <Label Content="eps残差" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="16"/>
+            <TextBox x:Name="txtEpsCC" Width="350" Height="44" VerticalAlignment="Center" Background="#ffffff" BorderBrush="#CDD3DE"  Text="1e-7" />
+        </StackPanel>
+        <StackPanel Grid.Row="6" Height="64" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="确定" Width="90" Height="30" Background="#016FCA" Foreground="#ffffff" FontSize="16"   VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5"  Click="Button_Click_Sure" />
+            <Button Content="取消" Width="90" Height="30" Background="#909090" Foreground="#ffffff" FontSize="16"  VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5" Click="Button_Click_Close"  />
+        </StackPanel>
+
+    </Grid>
+</Window>

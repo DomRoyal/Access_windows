@@ -1,0 +1,17 @@
+﻿<Window x:Class="win_app.Windows.FileDownload"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:win_app.Windows"
+        mc:Ignorable="d"
+         WindowStartupLocation = "CenterScreen"
+        Title="在线文件" Height="150" Width="500">
+    <Grid>
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Vertical"  >
+            <Label Content="文件地址" VerticalAlignment="Center"  />
+            <TextBox x:Name="txtPath" Width="350" Height="44" VerticalAlignment="Center" Background="#ffffff" BorderBrush="#CDD3DE"   />
+            <Button Content="确定" Width="110" Height="30" Background="#016FCA" Foreground="#ffffff"   VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5" Click="Button_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,53 @@
+﻿<Window x:Class="win_app.Windows.TimeChartsFullScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf" xmlns:oxy="http://oxyplot.org/wpf"
+        xmlns:local="clr-namespace:win_app.Windows"
+        mc:Ignorable="d"
+        WindowState="Maximized"
+         ResizeMode="NoResize"
+        Loaded="Window_Loaded"
+        Closed="Window_Closed"
+        Title="" Height="450" Width="800">
+    <Grid Margin="20">
+        <ScrollViewer   VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Standard" CanContentScroll="False"  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Auto" x:Name="scrollview">
+            <ItemsControl ItemsSource="{Binding ChartsList}" x:Name="ChartsBox" >
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,0,0,10">
+                            <!--<lvc:CartesianChart  DisableAnimations="True" Hoverable="False" Tag="{Binding FileGUID}" DataTooltip="{x:Null}" Series="{Binding SeriesCollection}"  Height="200" Background="#C6D9FF" >
+                                <lvc:CartesianChart.AxisX>
+                                    <lvc:Axis IsMerged="True" Labels="{Binding labels}">
+                                    </lvc:Axis>
+                                </lvc:CartesianChart.AxisX>
+                                <lvc:CartesianChart.AxisY>
+                                    <lvc:Axis IsMerged="True">
+                                        <lvc:Axis.Sections>
+                                            <lvc:AxisSection Value="0" SectionWidth="0"  />
+                                        </lvc:Axis.Sections>
+                                    </lvc:Axis>
+                                </lvc:CartesianChart.AxisY>
+                            </lvc:CartesianChart>-->
+                            <oxy:PlotView  Tag="{Binding FileGUID}"  Model="{Binding SeriesModel}"   Height="300"   >
+
+                            </oxy:PlotView>
+                            <Canvas >
+                                <VirtualizingStackPanel  Width="auto"  Canvas.Left="{Binding BoxLeft, Mode=TwoWay}" Orientation="Horizontal"  >
+                                    <Border x:Name="yborder"  BorderBrush="#016FCA" BorderThickness="2"  Width="auto" Height="auto"   >
+                                        <VirtualizingStackPanel Width="auto" Orientation="Horizontal" >
+                                            <Rectangle Tag="{Binding FileGUID}"  Width="{Binding BoxWidth,Mode=TwoWay}" Height="300"  Fill="Transparent" MouseLeftButtonDown="Rectangle_MouseLeftButtonDown"   MouseLeftButtonUp="Rectangle_MouseLeftButtonUp"  MouseMove="Rectangle_MouseMove"   MouseLeave="Rectangle_MouseLeave"  />
+                                            <Border Tag="{Binding FileGUID}" Width="5" BorderBrush="Transparent" BorderThickness="5" Cursor="SizeWE"   MouseDown="resizeBorder_MouseDown" MouseMove="resizeBorder_MouseMove" MouseUp="resizeBorder_MouseUp" >
+                                            </Border>
+                                        </VirtualizingStackPanel>
+                                    </Border>
+                                </VirtualizingStackPanel>
+                            </Canvas>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>

@@ -1,0 +1,131 @@
+﻿<Window x:Class="win_app.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        xmlns:local="clr-namespace:win_app"
+        mc:Ignorable="d"
+        MinWidth="900"
+        MinHeight="530"
+        IsHitTestVisible="True"
+         WindowStyle="None"
+        Title="main" Height="900" Width="1512" Icon="/Images/logo2.png"
+
+    >
+    <Window.Resources>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="Transparent"/>
+            <!-- 设置默认背景为透明 -->
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <!-- 设置边框颜色为透明 -->
+            <Setter Property="BorderThickness" Value="0"/>
+            <!-- 移除边框 -->
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- 移除鼠标悬停时的背景色变化 -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#60c0ff"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#60c0ff"/>
+                            </Trigger>
+
+                            <!-- 移除按钮被点击时的背景色变化 -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="Transparent"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="Transparent"/>
+                            </Trigger>
+
+                            <!-- 如果需要也可以移除其他状态下的背景变化，例如已聚焦（IsFocused） -->
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid Margin="0,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <!-- 自定义标题栏 -->
+            <DockPanel Height="40" Background="#FFEEF2F4" Margin="0,0,0,0" Grid.Row="0" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" MouseLeftButtonDown="CustomMenuBar_MouseLeftButtonDown" >
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Content="-" Width="32" FontSize="24" Margin="0,0,5,0" VerticalAlignment="Center" Click="Minimize_Click"/>
+                    <Button Content="□" Width="32" FontSize="24" Margin="0,0,5,0" VerticalAlignment="Center"  Click="MaximizeOrRestore_Click"/>
+                    <Button Content="×"   Width="32" FontSize="24" Margin="0,0,5,0" VerticalAlignment="Center"  Click="Close_Click"/>
+                </StackPanel>
+                <!-- 菜单栏 -->
+                <Image DockPanel.Dock="Left" Margin="2" Source="/Images/logo1.png" Height="44" Width="111" />
+                <Menu DockPanel.Dock="Left" Height="32" VerticalAlignment="Center" Margin="10,5,0,0">
+                    <MenuItem FontSize="16" Header="菜单">
+                        <MenuItem Header="打开"  x:Name="open" Click="open_Click"/>
+                        <MenuItem Header="保存"  x:Name="save" Click="save_Click"/>
+                        <MenuItem Header="另存为"  x:Name="otherSave" Click="otherSave_Click"/>
+                        <MenuItem x:Name="lsmenu" Header="历史" Click="lsmenu_Click" />
+                        <MenuItem x:Name="szmenu" Header="设置" Click="szmenu_Click" />
+                        <MenuItem  Header="在线接收" Click="CSWJ_Click" />
+                        <!--<MenuItem Header="设置"  x:Name="set" Click="set_Click" />-->
+                        <MenuItem Header="帮助" x:Name="help" Click="help_Click" />
+                    </MenuItem>
+                    <!-- 其他菜单项... -->
+                </Menu>
+                <!-- 标题文本 -->
+                <TextBlock DockPanel.Dock="Left" x:Name="WTitle" VerticalAlignment="Center" TextAlignment="Center">飞机结构响应数据快速分析及颤振边界预测系统</TextBlock>
+            </DockPanel>
+            <Grid Grid.Row="1" Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="*" MinWidth="730"/>
+                </Grid.ColumnDefinitions>
+                <Grid  Background="#EDF1F4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="60"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Image HorizontalAlignment="Center" Height="80" Margin="0,27,0,0" VerticalAlignment="Top" Width="71" Source="/Images/logo2.png"/>
+                        <Button x:Name="createBtn" HorizontalAlignment="Center" Margin="0,150,0,0" VerticalAlignment="Top" FontSize="18"  Click="Button_Click" >
+                            <Button.Template>
+                                <ControlTemplate>
+                                    <Border  x:Name="createBack"   CornerRadius="4">
+                                        <Image x:Name="createImg" Margin="2" Source="/Images/createbtn2.png" Height="44" Width="111"   />
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <Border Visibility="Collapsed"  Height="44" Width="111" x:Name="step1btn"  Margin="0,220,0,0"   CornerRadius="4" VerticalAlignment="Top"  HorizontalAlignment="Center" MouseLeftButtonDown="MouseLeftButtonDown_Step">
+                            <Label  Content="数据导入" VerticalAlignment="Center"  FontSize="18" HorizontalAlignment="Center"/>
+                        </Border>
+                        <Border  Visibility="Collapsed" Height="44" Width="111" x:Name="step2btn"  Margin="0,290,0,0" VerticalAlignment="Top"   CornerRadius="4"  HorizontalAlignment="Center" MouseLeftButtonDown="MouseLeftButtonDown_Step">
+                            <Label  Content="模态识别"  FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <Border Visibility="Collapsed"  Height="44" Width="111" x:Name="step3btn"   CornerRadius="4"  Margin="0,360,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" MouseLeftButtonDown="MouseLeftButtonDown_Step">
+                            <Label  Content="颤振预测" VerticalAlignment="Center" HorizontalAlignment="Center"  FontSize="18"/>
+                        </Border>
+                        <Border  Visibility="Collapsed"  Height="44" Width="111" x:Name="step4btn"  CornerRadius="4" Margin="0,430,0,0" VerticalAlignment="Top"  HorizontalAlignment="Center" MouseLeftButtonDown="MouseLeftButtonDown_Step">
+                            <Label  Content="结果显示" VerticalAlignment="Center" HorizontalAlignment="Center"  FontSize="18"/>
+                        </Border>
+                    </Grid>
+                    <Label Content="about" FontSize="20" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" MouseLeftButtonDown="Label_MouseLeftButtonDown" />
+                </Grid>
+                <Grid Margin="0,0,0,0" Grid.Column="1">
+                    <Frame x:Name="frame0"    NavigationUIVisibility="Hidden"  />
+                    <Frame x:Name="frame1"    NavigationUIVisibility="Hidden"   Visibility="Collapsed" />
+                    <Frame x:Name="frame2"    NavigationUIVisibility="Hidden"  Visibility="Collapsed"  />
+                    <Frame x:Name="frame3"    NavigationUIVisibility="Hidden"  Visibility="Collapsed" />
+                    <Frame x:Name="frame4"    NavigationUIVisibility="Hidden"  Visibility="Collapsed" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
